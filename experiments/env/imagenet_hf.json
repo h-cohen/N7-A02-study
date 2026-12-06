@@ -1,0 +1,68 @@
+{
+ "ILSVRC/imagenet-1k": {
+  "ok": true,
+  "gated": "auto",
+  "sha": "49e2ee26f3810fb5a7536bbf732a7b07389a47b5",
+  "license": [
+   "other"
+  ]
+ },
+ "imagenet-1k": {
+  "ok": true,
+  "gated": "auto",
+  "sha": "49e2ee26f3810fb5a7536bbf732a7b07389a47b5",
+  "license": [
+   "other"
+  ]
+ },
+ "vaishaal/ImageNetV2": {
+  "ok": true,
+  "gated": false,
+  "sha": "d626240be2538720e83103a0e1178d24aca8b12c",
+  "license": "mit"
+ },
+ "axiong/imagenet-r": {
+  "ok": true,
+  "gated": false,
+  "sha": "762a23f169e080bef0be7c9d96bf73a126cbb660",
+  "license": "mit"
+ },
+ "songweig/imagenet_sketch": {
+  "ok": true,
+  "gated": false,
+  "sha": "0d8b8b5380efe50baae075842505918ad43c88fe",
+  "license": [
+   "unknown"
+  ]
+ },
+ "clip-benchmark/wds_imagenetv2": {
+  "ok": true,
+  "gated": false,
+  "sha": "98e9ba6774264333352659a9eb8dc47e3c7164b1",
+  "license": null
+ },
+ "clip-benchmark/wds_imagenet-r": {
+  "ok": true,
+  "gated": false,
+  "sha": "610f29c229d98ccba7e12ef270643cd533205abb",
+  "license": null
+ },
+ "clip-benchmark/wds_imagenet_sketch": {
+  "ok": true,
+  "gated": false,
+  "sha": "751cf0a06276ed52b015c5dfef068f161bd0dfb7",
+  "license": null
+ },
+ "clip-benchmark/wds_imagenet-a": {
+  "ok": true,
+  "gated": false,
+  "sha": "614c3a59c7316cc142da055c7d720b3e40a959cf",
+  "license": null
+ },
+ "barkermrl/imagenet-a": {
+  "ok": true,
+  "gated": false,
+  "sha": "1d04812197b88e02740e919e975bf113d6af0831",
+  "license": "mit"
+ }
+}

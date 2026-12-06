@@ -1,0 +1,126 @@
+{
+ "name": "waterbirds",
+ "version": "1.0",
+ "n_total": 11788,
+ "split_dict": {
+  "train": 0,
+  "val": 1,
+  "test": 2
+ },
+ "n_classes": 2,
+ "metadata_fields": [
+  "background",
+  "y",
+  "from_source_domain"
+ ],
+ "original_resolution": [
+  224,
+  224
+ ],
+ "split_sizes": {
+  "train": 4795,
+  "val": 1199,
+  "test": 5794
+ },
+ "split_names_official": {
+  "train": "Train",
+  "val": "Validation",
+  "test": "Test"
+ },
+ "group_def": "group = (y, background): y in {0 landbird,1 waterbird}, background in {0 land,1 water}; 4 groups",
+ "groups_by_split": {
+  "train": {
+   "y0_bg0": 3498,
+   "y0_bg1": 184,
+   "y1_bg0": 56,
+   "y1_bg1": 1057
+  },
+  "val": {
+   "y0_bg0": 467,
+   "y0_bg1": 466,
+   "y1_bg0": 133,
+   "y1_bg1": 133
+  },
+  "test": {
+   "y0_bg0": 2255,
+   "y0_bg1": 2255,
+   "y1_bg0": 642,
+   "y1_bg1": 642
+  }
+ },
+ "license_from_loader_docstring": "The use of this dataset is restricted to non-commercial research and educational purposes.",
+ "split_scheme": "official",
+ "sample_image_size": [
+  500,
+  335
+ ],
+ "image_size_samples_per_split": {
+  "train": [
+   [
+    500,
+    455
+   ],
+   [
+    500,
+    359
+   ],
+   [
+    500,
+    398
+   ],
+   [
+    500,
+    422
+   ],
+   [
+    421,
+    500
+   ]
+  ],
+  "val": [
+   [
+    368,
+    500
+   ],
+   [
+    500,
+    367
+   ],
+   [
+    500,
+    293
+   ],
+   [
+    480,
+    320
+   ],
+   [
+    500,
+    319
+   ]
+  ],
+  "test": [
+   [
+    500,
+    375
+   ],
+   [
+    500,
+    375
+   ],
+   [
+    500,
+    395
+   ],
+   [
+    500,
+    333
+   ],
+   [
+    278,
+    408
+   ]
+  ]
+ },
+ "loader_patch": "pd.to_datetime fallback format='ISO8601' (pandas>=3 strict parsing vs WILDS 2.0.1 fmow_dataset.py L102/L105/L162)"
+}

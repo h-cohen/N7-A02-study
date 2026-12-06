@@ -1,0 +1,29 @@
+{
+ "scan": "find /data /storage -maxdepth 7 (-iname '*imagenet*' -o -iname '*ilsvrc*'); read-only",
+ "matches": {
+  "/data/malnick/gsplat_2d/MeanFlow/preprocess_imagenet": {
+   "du": "20K",
+   "readable": true
+  },
+  "/data/malnick/gsplat_2d/cfgs/test_imagenet.yaml": {
+   "du": "4.0K",
+   "readable": true
+  },
+  "/data/malnick/gsplat_2d/figures_scripts/generate_imagenet_samples.py": {
+   "du": "8.0K",
+   "readable": true
+  },
+  "/storage/rajaee/datasets/imagenet100": {
+   "du": "15G",
+   "readable": true
+  },
+  "/storage/rajaee/datasets/imagenette": {
+   "du": "1.5G",
+   "readable": true
+  },
+  "/storage/rajaee/datasets/imagenette.tgz": {
+   "du": "1.5G",
+   "readable": true
+  }
+ }
+}

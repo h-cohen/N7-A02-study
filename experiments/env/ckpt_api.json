@@ -1,0 +1,656 @@
+{
+ "facebook/dinov2-small": {
+  "resolves": true,
+  "sha": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+  "gated": false,
+  "license": "apache-2.0",
+  "params": 22056576,
+  "tags": [
+   "transformers",
+   "pytorch",
+   "safetensors",
+   "dinov2",
+   "image-feature-extraction",
+   "dino",
+   "vision",
+   "arxiv:2304.07193",
+   "license:apache-2.0",
+   "endpoints_compatible",
+   "region:us"
+  ],
+  "weight_files": [
+   [
+    "model.safetensors",
+    88249960,
+    "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1"
+   ],
+   [
+    "pytorch_model.bin",
+    88297097,
+    "1051e25b2ed69ddad24f3c41e7b6eed6e7f7d012103ea227e47eb82e87dc2050"
+   ]
+  ]
+ },
+ "facebook/dinov2-base": {
+  "resolves": true,
+  "sha": "f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+  "gated": false,
+  "license": "apache-2.0",
+  "params": 86580480,
+  "tags": [
+   "transformers",
+   "pytorch",
+   "safetensors",
+   "dinov2",
+   "image-feature-extraction",
+   "dino",
+   "vision",
+   "arxiv:2304.07193",
+   "license:apache-2.0",
+   "region:us"
+  ],
+  "weight_files": [
+   [
+    "model.safetensors",
+    346345912,
+    "d73036b56966966d07975d696bde331762f37297e2f095de8cea0040c3aa0841"
+   ],
+   [
+    "pytorch_model.bin",
+    346392713,
+    "014965d9e330e7f4bff8ddcbee9df5e4f2ca032b2f5180942a6edb454783e75d"
+   ]
+  ]
+ },
+ "facebook/dinov2-large": {
+  "resolves": true,
+  "sha": "47b73eefe95e8d44ec3623f8890bd894b6ea2d6c",
+  "gated": false,
+  "license": "apache-2.0",
+  "params": 304368640,
+  "tags": [
+   "transformers",
+   "pytorch",
+   "safetensors",
+   "dinov2",
+   "image-feature-extraction",
+   "dino",
+   "vision",
+   "arxiv:2304.07193",
+   "license:apache-2.0",
+   "endpoints_compatible",
+   "region:us"
+  ],
+  "weight_files": [
+   [
+    "model.safetensors",
+    1217522888,
+    "399fba97a95f22c36834418bc69373364a99af3a1153da1c0fb31db567c92e23"
+   ],
+   [
+    "pytorch_model.bin",
+    1217614569,
+    "8320e4778a7f8850d10f30d97e9138438e1851af1576fea789c43746140cc655"
+   ]
+  ]
+ },
+ "facebook/dinov2-giant": {
+  "resolves": true,
+  "sha": "611a9d42f2335e0f921f1e313ad3c1b7178d206d",
+  "gated": false,
+  "license": "apache-2.0",
+  "params": 1136480768,
+  "tags": [
+   "transformers",
+   "pytorch",
+   "safetensors",
+   "dinov2",
+   "image-feature-extraction",
+   "dino",
+   "vision",
+   "arxiv:2304.07193",
+   "license:apache-2.0",
+   "endpoints_compatible",
+   "region:us"
+  ],
+  "weight_files": [
+   [
+    "model.safetensors",
+    4546005432,
+    "917d3c470db999d32a312f8542149be91c7cbac61ee8fb4b67ae3d82b79ce21f"
+   ],
+   [
+    "pytorch_model.bin",
+    4546157037,
+    "55755116234d40720deebc04dcf8b8c146e0e7dd5aace4a413eb203604c44762"
+   ]
+  ]
+ },
+ "facebook/vit-mae-base": {
+  "resolves": true,
+  "sha": "25b184bea5538bf5c4c852c79d221195fdd2778d",
+  "gated": false,
+  "license": "apache-2.0",
+  "params": 111907840,
+  "tags": [
+   "transformers",
+   "pytorch",
+   "tf",
+   "safetensors",
+   "vit_mae",
+   "pretraining",
+   "vision",
+   "dataset:imagenet-1k",
+   "arxiv:2111.06377",
+   "license:apache-2.0",
+   "endpoints_compatible",
+   "region:us"
+  ],
+  "weight_files": [
+   [
+    "model.safetensors",
+    447670680,
+    "479dcef4bd5df06259399027b789f21e9d9a1b79f37155a64176d55bc26fdae8"
+   ],
+   [
+    "pytorch_model.bin",
+    447760421,
+    "6748bebd304601d36283b156ab4f9212258a8aed3745beb2e2b7bc55a1992d99"
+   ]
+  ]
+ },
+ "facebook/vit-mae-large": {
+  "resolves": true,
+  "sha": "142cb8c25e1b1bc1769997a919aa1b5a2345a6b8",
+  "gated": false,
+  "license": "apache-2.0",
+  "params": null,
+  "tags": [
+   "transformers",
+   "pytorch",
+   "tf",
+   "vit_mae",
+   "pretraining",
+   "vision",
+   "dataset:imagenet-1k",
+   "arxiv:2111.06377",
+   "license:apache-2.0",
+   "endpoints_compatible",
+   "region:us"
+  ],
+  "weight_files": [
+   [
+    "pytorch_model.bin",
+    1318371301,
+    "28a019bd1842a7bdea1cfa9bb390047ad3fab82032cea2045873ca0399ca5a84"
+   ]
+  ]
+ },
+ "facebook/vit-mae-huge": {
+  "resolves": true,
+  "sha": "fb81d96af90a5819874d638f8f576033f04e38ef",
+  "gated": false,
+  "license": "apache-2.0",
+  "params": null,
+  "tags": [
+   "transformers",
+   "pytorch",
+   "tf",
+   "vit_mae",
+   "pretraining",
+   "vision",
+   "dataset:imagenet-1k",
+   "arxiv:2111.06377",
+   "license:apache-2.0",
+   "endpoints_compatible",
+   "region:us"
+  ],
+  "weight_files": [
+   [
+    "pytorch_model.bin",
+    2628551461,
+    "89404c28ea8289eaf371f926b9b947738e58135c4e094c2402b033c794414a68"
+   ]
+  ]
+ },
+ "timm/vit_base_patch16_224.mae": {
+  "resolves": true,
+  "sha": "a64dffd137c0cc3b09d9a1f55fa70fbddd3bf53a",
+  "gated": false,
+  "license": "cc-by-nc-4.0",
+  "params": 85798656,
+  "tags": [
+   "timm",
+   "pytorch",
+   "safetensors",
+   "image-feature-extraction",
+   "transformers",
+   "arxiv:2111.06377",
+   "arxiv:2010.11929",
+   "license:cc-by-nc-4.0",
+   "region:us"
+  ],
+  "weight_files": [
+   [
+    "model.safetensors",
+    343208550,
+    "78f46071f3e02ef39b9686a54c69b2f36c9d7f2c57f3ea5ca9ffc2d62ce4c3ba"
+   ],
+   [
+    "pytorch_model.bin",
+    343250533,
+    "48d60733a9b14154c98f2e9c483e2e29dc9708e8ec1470419067e40ea2727aef"
+   ]
+  ]
+ },
+ "timm/vit_large_patch16_224.mae": {
+  "resolves": true,
+  "sha": "126727e9b8ccd632d08a0d75fff095017c225e54",
+  "gated": false,
+  "license": "cc-by-nc-4.0",
+  "params": 303301632,
+  "tags": [
+   "timm",
+   "pytorch",
+   "safetensors",
+   "image-feature-extraction",
+   "transformers",
+   "arxiv:2111.06377",
+   "arxiv:2010.11929",
+   "license:cc-by-nc-4.0",
+   "region:us"
+  ],
+  "weight_files": [
+   [
+    "model.safetensors",
+    1213234508,
+    "d58a1a547a07c3c41917c23069dcaadab6f469a8cf793a3cba5fe404c344ab68"
+   ],
+   [
+    "pytorch_model.bin",
+    1213316837,
+    "693769e822a2f947740ef91bed32a2e09df21639911fe68bdad3834c0174ebc2"
+   ]
+  ]
+ },
+ "timm/vit_huge_patch14_224.mae": {
+  "resolves": true,
+  "sha": "4d45315706cb11f09a68c6cf2119ae25790aeedb",
+  "gated": false,
+  "license": "cc-by-nc-4.0",
+  "params": 630764800,
+  "tags": [
+   "timm",
+   "pytorch",
+   "safetensors",
+   "image-feature-extraction",
+   "transformers",
+   "arxiv:2111.06377",
+   "arxiv:2010.11929",
+   "license:cc-by-nc-4.0",
+   "region:us"
+  ],
+  "weight_files": [
+   [
+    "model.safetensors",
+    2523096716,
+    "4c1c77c532753bf1d5dc5ec1dd7052d819986a6532df5e1c81b821611948be98"
+   ],
+   [
+    "pytorch_model.bin",
+    2523205797,
+    "4a6eb981f825dcb11edbc052ddbafe0d15d623183dc5c833a43f295bce33dd75"
+   ]
+  ]
+ },
+ "facebook/ijepa_vith14_1k": {
+  "resolves": true,
+  "sha": "f157467ea509bc356ff9f61fd3c0d840eec5e04e",
+  "gated": false,
+  "license": "cc-by-nc-4.0",
+  "params": 630762240,
+  "tags": [
+   "transformers",
+   "safetensors",
+   "ijepa",
+   "image-feature-extraction",
+   "dataset:ILSVRC/imagenet-1k",
+   "arxiv:2301.08243",
+   "license:cc-by-nc-4.0",
+   "endpoints_compatible",
+   "region:us"
+  ],
+  "weight_files": [
+   [
+    "model.safetensors",
+    2523108984,
+    "ad6c1f6e318ace5633bea4496bc5c76248f6dc59c9a0d8a010cf31ed9dee2da8"
+   ]
+  ]
+ },
+ "facebook/ijepa_vith14_22k": {
+  "resolves": true,
+  "sha": "ba3c4513ca2b0f0c010f80ae2265b3dbe1083039",
+  "gated": false,
+  "license": "cc-by-nc-4.0",
+  "params": 630762240,
+  "tags": [
+   "transformers",
+   "safetensors",
+   "ijepa",
+   "image-feature-extraction",
+   "dataset:timm/imagenet-22k-wds",
+   "arxiv:2301.08243",
+   "license:cc-by-nc-4.0",
+   "endpoints_compatible",
+   "region:us"
+  ],
+  "weight_files": [
+   [
+    "model.safetensors",
+    2523108984,
+    "a4f270231ec442c39788b175a982d7fae0b0ede990271604ec0e8ef6989ff478"
+   ]
+  ]
+ },
+ "facebook/ijepa_vith16_1k": {
+  "resolves": true,
+  "sha": "43ea3b33a17addfa9a32261f6fde003fd97f38d9",
+  "gated": false,
+  "license": "cc-by-nc-4.0",
+  "params": 631668480,
+  "tags": [
+   "transformers",
+   "safetensors",
+   "ijepa",
+   "image-feature-extraction",
+   "dataset:ILSVRC/imagenet-1k",
+   "arxiv:2301.08243",
+   "license:cc-by-nc-4.0",
+   "endpoints_compatible",
+   "region:us"
+  ],
+  "weight_files": [
+   [
+    "model.safetensors",
+    2526733944,
+    "8c308445236d8a400c88eca10569ab8967827bcc35e2975e5e728f675f3cae91"
+   ]
+  ]
+ },
+ "facebook/ijepa_vitg16_22k": {
+  "resolves": true,
+  "sha": "2306205e956b753a39dae4fd38ec1c74145257d3",
+  "gated": false,
+  "license": "cc-by-nc-4.0",
+  "params": 1011368576,
+  "tags": [
+   "transformers",
+   "safetensors",
+   "ijepa",
+   "image-feature-extraction",
+   "dataset:timm/imagenet-22k-wds",
+   "arxiv:2301.08243",
+   "license:cc-by-nc-4.0",
+   "endpoints_compatible",
+   "region:us"
+  ],
+  "weight_files": [
+   [
+    "model.safetensors",
+    4045549448,
+    "1eb25fdbbcbac89bce19da8ba74f677b6388864af934e470799f71ca3433ff3e"
+   ]
+  ]
+ },
+ "facebook/dinov3-vit7b16-pretrain-lvd1689m": {
+  "resolves": true,
+  "sha": "b80367753773648a6793235ab9c65cdbb029506f",
+  "gated": "manual",
+  "license": "other",
+  "params": 6716035072,
+  "tags": [
+   "transformers",
+   "safetensors",
+   "dinov3_vit",
+   "image-feature-extraction",
+   "dino",
+   "dinov3",
+   "arxiv:2508.10104",
+   "en",
+   "license:other",
+   "endpoints_compatible",
+   "region:us"
+  ],
+  "weight_files": [
+   [
+    "model-00001-of-00006.safetensors",
+    4980241600,
+    "7132627f25459ee8797cb2965d3427706a87119ccfcdfef1bd7977dd7580821f"
+   ],
+   [
+    "model-00002-of-00006.safetensors",
+    4967510232,
+    "a7b17660c408adf235c318328010ecded0ee24181b97b806c1e45b42efc5ff4b"
+   ],
+   [
+    "model-00003-of-00006.safetensors",
+    4967510568,
+    "b5937a7a7051239798a6984d07e2d68fb1f8f93d0947c63be9ffe1bbbbe8dab7"
+   ],
+   [
+    "model-00004-of-00006.safetensors",
+    4967543448,
+    "569c817cc4424410c1d49df48e053ba4206eb7a1bd2c53381b7f7dfb32c4d57e"
+   ],
+   [
+    "model-00005-of-00006.safetensors",
+    4967543320,
+    "51ab5686ebe67cb48b738caee366d6a0bd0fb19b3f0d37dc37b8e82bf34c0e66"
+   ],
+   [
+    "model-00006-of-00006.safetensors",
+    2013860920,
+    "d3f77e2cbd0f9a349eeaf2559213f2495e43e4229a02a33f083f48ab5539ecbb"
+   ]
+  ]
+ },
+ "facebook/dinov3-vit7b16-pretrain-sat493m": {
+  "resolves": true,
+  "sha": "915e1b53918a3f95af0257c1a4359651910b38ca",
+  "gated": "manual",
+  "license": "other",
+  "params": 6716035072,
+  "tags": [
+   "transformers",
+   "safetensors",
+   "dinov3_vit",
+   "image-feature-extraction",
+   "dino",
+   "dinov3",
+   "arxiv:2508.10104",
+   "en",
+   "license:other",
+   "endpoints_compatible",
+   "region:us"
+  ],
+  "weight_files": [
+   [
+    "model-00001-of-00006.safetensors",
+    4980241600,
+    "e0c59d3e21146715e3293219a7a11831d5836292dedefb19a07b330457663dab"
+   ],
+   [
+    "model-00002-of-00006.safetensors",
+    4967510232,
+    "c0b8cc7cf77fee07776dcba8509fa3d293a919905c1f6f69f023bc368571f9a1"
+   ],
+   [
+    "model-00003-of-00006.safetensors",
+    4967510568,
+    "3f9322c3d8afd26771d9efa380d705b85f582a93c08ae35d6db53268c00ed1da"
+   ],
+   [
+    "model-00004-of-00006.safetensors",
+    4967543448,
+    "e25a3a8a46779328afa517a5f1d0ad3bf52612a6001c5bb1d34a2e643b9ab43f"
+   ],
+   [
+    "model-00005-of-00006.safetensors",
+    4967543320,
+    "786797ceb7684c66138d0f34b239bedd98f64d584db2a3271f9fc5dfb07ba992"
+   ],
+   [
+    "model-00006-of-00006.safetensors",
+    2013860920,
+    "be2e6551d9e976979bd859827c0e4cd6e8e85ee65afe56e515224bda36f31af4"
+   ]
+  ]
+ },
+ "timm/vit_base_patch16_clip_224.openai": {
+  "resolves": true,
+  "sha": "977e3dd0ec55ab8da155f2fbeb6b5f54948b6e3d",
+  "gated": false,
+  "license": "apache-2.0",
+  "params": null,
+  "tags": [
+   "timm",
+   "pytorch",
+   "open_clip",
+   "safetensors",
+   "image-feature-extraction",
+   "vision",
+   "transformers",
+   "arxiv:2103.00020",
+   "arxiv:1908.04913",
+   "license:apache-2.0",
+   "region:us"
+  ],
+  "weight_files": [
+   [
+    "open_clip_model.safetensors",
+    598516980,
+    "4b8699299b1e8997753c64b052ba32031449d5d853f55a039148560ee02b820f"
+   ],
+   [
+    "open_clip_pytorch_model.bin",
+    598599478,
+    "52bdba61c0cb19e034fc891b15e6f15291d4c06dcceae69b772776c7bc9f8b35"
+   ],
+   [
+    "pytorch_model.bin",
+    598594981,
+    "53b401837e5baa82115d3b6db60c6fff43cfd1a6412e48ed0193d54a69d2f993"
+   ]
+  ]
+ },
+ "timm/vit_base_patch16_clip_224.laion2b": {
+  "resolves": true,
+  "sha": "fbadfdd1c0e903c58855b70ae04740b22da9d305",
+  "gated": false,
+  "license": "apache-2.0",
+  "params": 86193152,
+  "tags": [
+   "timm",
+   "pytorch",
+   "safetensors",
+   "image-feature-extraction",
+   "transformers",
+   "license:apache-2.0",
+   "region:us"
+  ],
+  "weight_files": [
+   [
+    "model.safetensors",
+    344786776,
+    "35fcf20089626ce1534aa3d4d8d97a02ca79e171a1735d0c8d58e150eded9ad5"
+   ],
+   [
+    "pytorch_model.bin",
+    344829806,
+    "6bb3abd4ae8295f41ccceef32229b6a9c4d87fd9ef307fd064ecf4535ff1ab09"
+   ]
+  ]
+ },
+ "timm/vit_base_patch16_clip_224.datacompxl": {
+  "resolves": true,
+  "sha": "71b64a4a74500385eaf8bc227889735cdeeb2bd1",
+  "gated": false,
+  "license": "apache-2.0",
+  "params": 86193152,
+  "tags": [
+   "timm",
+   "pytorch",
+   "safetensors",
+   "image-feature-extraction",
+   "transformers",
+   "license:apache-2.0",
+   "region:us"
+  ],
+  "weight_files": [
+   [
+    "model.safetensors",
+    344786776,
+    "1efb2905ccc4fec2735139693928574f7173e2419530e1aaf66735c6cbeffbc1"
+   ],
+   [
+    "pytorch_model.bin",
+    344829806,
+    "48a6629850f31bebbc90f4d54ed4131e92d09817fddcd5f7238a81b98269af1e"
+   ]
+  ]
+ },
+ "laion/CLIP-ViT-B-16-laion2B-s34B-b88K": {
+  "resolves": true,
+  "sha": "7288da5a0d6f0b51c4a2b27c624837a9236d0112",
+  "gated": false,
+  "license": "mit",
+  "params": null,
+  "tags": [
+   "open_clip",
+   "safetensors",
+   "zero-shot-image-classification",
+   "arxiv:1910.04867",
+   "license:mit",
+   "region:us"
+  ],
+  "weight_files": [
+   [
+    "open_clip_model.safetensors",
+    598516980,
+    "3f25d29d3cc74e1d25d47e0593b4dd0864ced1e9b4d8e486a247ca4502f227f1"
+   ],
+   [
+    "open_clip_pytorch_model.bin",
+    598529951,
+    "1f16b1274ca25493b1f36225efe81d05f66a3f33c487acd1a07c5ba87920de6f"
+   ]
+  ]
+ },
+ "openai/clip-vit-base-patch16": {
+  "resolves": true,
+  "sha": "57c216476eefef5ab752ec549e440a49ae4ae5f3",
+  "gated": false,
+  "license": null,
+  "params": null,
+  "tags": [
+   "transformers",
+   "pytorch",
+   "jax",
+   "clip",
+   "zero-shot-image-classification",
+   "vision",
+   "arxiv:2103.00020",
+   "arxiv:1908.04913",
+   "endpoints_compatible",
+   "region:us"
+  ],
+  "weight_files": [
+   [
+    "pytorch_model.bin",
+    598641023,
+    "ec89c7b09c749a60aae3c9cd910516f24b58214a7df060b48962d14c469cfbf0"
+   ]
+  ]
+ }
+}

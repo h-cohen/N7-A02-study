@@ -1,0 +1,237 @@
+{
+ "name": "fmow",
+ "version": "1.1",
+ "n_total": 470086,
+ "split_dict": {
+  "train": 0,
+  "id_val": 1,
+  "id_test": 2,
+  "val": 3,
+  "test": 4
+ },
+ "n_classes": 62,
+ "metadata_fields": [
+  "region",
+  "year",
+  "y",
+  "from_source_domain"
+ ],
+ "original_resolution": [
+  224,
+  224
+ ],
+ "split_sizes": {
+  "train": 76863,
+  "id_val": 11483,
+  "id_test": 11327,
+  "val": 19915,
+  "test": 22108
+ },
+ "split_names_official": {
+  "train": "Train",
+  "id_val": "ID Val",
+  "id_test": "ID Test",
+  "val": "OOD Val",
+  "test": "OOD Test"
+ },
+ "license_from_loader_docstring": "Distributed under the FMoW Challenge Public License. https://github.com/fMoW/dataset/blob/master/LICENSE",
+ "split_scheme": "time_after_2016",
+ "region_names": [
+  "Asia",
+  "Europe",
+  "Africa",
+  "Americas",
+  "Oceania",
+  "Other"
+ ],
+ "regions_by_split": {
+  "train": {
+   "Asia": 17809,
+   "Europe": 34816,
+   "Africa": 1582,
+   "Americas": 20973,
+   "Oceania": 1641,
+   "Other": 42
+  },
+  "id_val": {
+   "Asia": 2693,
+   "Europe": 5268,
+   "Africa": 190,
+   "Americas": 3076,
+   "Oceania": 251,
+   "Other": 5
+  },
+  "id_test": {
+   "Asia": 2615,
+   "Europe": 5150,
+   "Africa": 209,
+   "Americas": 3130,
+   "Oceania": 218,
+   "Other": 5
+  },
+  "val": {
+   "Asia": 4121,
+   "Europe": 7732,
+   "Africa": 803,
+   "Americas": 6562,
+   "Oceania": 693,
+   "Other": 4
+  },
+  "test": {
+   "Asia": 4963,
+   "Europe": 5858,
+   "Africa": 2593,
+   "Americas": 8024,
+   "Oceania": 666,
+   "Other": 4
+  }
+ },
+ "year_range_by_split": {
+  "train": [
+   0,
+   10
+  ],
+  "id_val": [
+   0,
+   10
+  ],
+  "id_test": [
+   0,
+   10
+  ],
+  "val": [
+   11,
+   13
+  ],
+  "test": [
+   14,
+   15
+  ]
+ },
+ "eval_groupers": {
+  "year": [
+   "year"
+  ],
+  "region": [
+   "region"
+  ]
+ },
+ "n_regions_incl_Other": 6,
+ "sample_image_size": [
+  224,
+  224
+ ],
+ "image_size_samples_per_split": {
+  "train": [
+   [
+    224,
+    224
+   ],
+   [
+    224,
+    224
+   ],
+   [
+    224,
+    224
+   ],
+   [
+    224,
+    224
+   ],
+   [
+    224,
+    224
+   ]
+  ],
+  "id_val": [
+   [
+    224,
+    224
+   ],
+   [
+    224,
+    224
+   ],
+   [
+    224,
+    224
+   ],
+   [
+    224,
+    224
+   ],
+   [
+    224,
+    224
+   ]
+  ],
+  "id_test": [
+   [
+    224,
+    224
+   ],
+   [
+    224,
+    224
+   ],
+   [
+    224,
+    224
+   ],
+   [
+    224,
+    224
+   ],
+   [
+    224,
+    224
+   ]
+  ],
+  "val": [
+   [
+    224,
+    224
+   ],
+   [
+    224,
+    224
+   ],
+   [
+    224,
+    224
+   ],
+   [
+    224,
+    224
+   ],
+   [
+    224,
+    224
+   ]
+  ],
+  "test": [
+   [
+    224,
+    224
+   ],
+   [
+    224,
+    224
+   ],
+   [
+    224,
+    224
+   ],
+   [
+    224,
+    224
+   ],
+   [
+    224,
+    224
+   ]
+  ]
+ },
+ "loader_patch": "pd.to_datetime fallback format='ISO8601' (pandas>=3 strict parsing vs WILDS 2.0.1 fmow_dataset.py L102/L105/L162)"
+}

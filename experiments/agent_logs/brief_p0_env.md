@@ -1,0 +1,15 @@
+You are the implementation/ops worker. Repo: /home/hadar/projects/radnopt-ssl/N7-A02-study (git, branch main). DO NOT git commit/push/stash. Write NO experiment/PSV code. Do not edit CLAUDE.md, SPEC.md, RESULTS.md or any state/decision file.
+
+OBJECTIVE (Phase 0 step 1): finish recording the environment and verifying the backbone checkpoint identifiers and dataset split sizes listed in SPEC.md §8 (read §8 only). A previous worker was interrupted mid-way; it already left scripts in scripts/phase0/ and JSON in experiments/env/ (env.json, ckpt_api.json, pilot_ckpts.json, ds_waterbirds.json, ds_camelyon17.json, imagenet_hf.json) and an FMoW download is STILL RUNNING in the background (`dl_wilds.py fmow`, pid ~638539). Inspect those, reuse them, do NOT start a second FMoW download, do not kill the running one. Re-run any script whose output looks incomplete.
+
+CONSTRAINTS
+- Shared machine. Root FS has ~36 GB free: ALL downloads/caches under /data/hadar/radnopt-ssl/ . Python via `uv run` only (uv is at ~/.local/bin; env venv is at /data/hadar/radnopt-ssl/venv). Never use bare python/pip.
+- GPUs: only a tiny sanity check on ONE idle GPU (nvidia-smi shows ~0% util, <100 MiB used; at snapshot 1,4,5,7). Never touch GPUs used by others. No heavy GPU work.
+- Never print secrets; HF_TOKEN is unset (gated models may be inaccessible: just report).
+
+DELIVERABLES (all facts must come from the official loaders/APIs, not memory)
+1. experiments/env/ENV.md (<=60 lines) + env.json: GPUs, driver, torch CUDA runtime, torch/transformers/timm/open_clip/wilds/numpy versions, python, CPU/RAM, disk, OS, git HEAD.
+2. experiments/env/CHECKPOINTS.md + checkpoints.json: for every id in SPEC §8.1 (dinov2-{small,base,large,giant}, vit-mae-base, timm vit_base_patch16_224.mae, the MAE ViT-L/16 and ViT-H/14 ids, the open_clip ViT-B/16 CLIP tag, facebook/ijepa_vith14_1k, DINOv3 ViT-7B): resolves?, repo commit sha, license, params, gated?. For PILOT models only (dinov2-base, vit-mae-base): weight sha256, smoke forward on 2 random 224x224 inputs (output shapes, CLS dim), the model card's recommended linear-probe input and preprocessing (resize/crop/mean/std). Flag any wrong/nonexistent id and suggest the correct one; never substitute silently.
+3. experiments/env/DATASETS.md + datasets.json: Waterbirds and FMoW via the OFFICIAL WILDS loader (data root /data/hadar/radnopt-ssl/data). Wait for the FMoW download to finish (poll with sleep; log experiments/logs/dl_fmow.log). Record split names and sizes (train/val/test/id_val/id_test as applicable), #classes, group definitions (Waterbirds: 4 groups with counts per split; FMoW: regions with counts in the OOD test and id_test), image resolution, dataset version, license. Camelyon17 metadata check, ImageNet-1k/V2/R/Sketch/A availability (look read-only under /data and /storage; record paths/sizes, copy nothing big). Confirm FMoW 'id_test' exists in the loader.
+4. Final answer: compact report (<=25 lines): what is verified OK, every discrepancy vs the spec with exact numbers, disk used, blockers, reproduce commands. No raw logs.
+If a step fails twice, stop and report rather than improvise.

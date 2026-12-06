@@ -1,0 +1,510 @@
+{
+ "generated_utc": "2026-12-03T18:28:21+00:00",
+ "data_root": "/data/hadar/radnopt-ssl/data",
+ "loader": "wilds 2.0.1 (official get_dataset)",
+ "waterbirds": {
+  "version": "1.0",
+  "dir": "waterbirds_v1.0",
+  "splits": {
+   "train": 0,
+   "val": 1,
+   "test": 2
+  },
+  "split_names": {
+   "train": "Train",
+   "val": "Validation",
+   "test": "Test"
+  },
+  "split_sizes": {
+   "train": 4795,
+   "val": 1199,
+   "test": 5794
+  },
+  "n_total": 11788,
+  "n_classes": 2,
+  "has_id_val": false,
+  "has_id_test": false,
+  "group_def": "group = (y, background): y in {0 landbird,1 waterbird}, background in {0 land,1 water}; 4 groups",
+  "groups_by_split": {
+   "train": {
+    "y0_bg0": 3498,
+    "y0_bg1": 184,
+    "y1_bg0": 56,
+    "y1_bg1": 1057
+   },
+   "val": {
+    "y0_bg0": 467,
+    "y0_bg1": 466,
+    "y1_bg0": 133,
+    "y1_bg1": 133
+   },
+   "test": {
+    "y0_bg0": 2255,
+    "y0_bg1": 2255,
+    "y1_bg0": 642,
+    "y1_bg1": 642
+   }
+  },
+  "group_names_official": {
+   "y0_bg0": "landbird on land",
+   "y0_bg1": "landbird on water",
+   "y1_bg0": "waterbird on land",
+   "y1_bg1": "waterbird on water"
+  },
+  "original_resolution_declared": [
+   224,
+   224
+  ],
+  "image_size_samples": {
+   "train": [
+    [
+     500,
+     455
+    ],
+    [
+     500,
+     359
+    ],
+    [
+     500,
+     398
+    ],
+    [
+     500,
+     422
+    ],
+    [
+     421,
+     500
+    ]
+   ],
+   "val": [
+    [
+     368,
+     500
+    ],
+    [
+     500,
+     367
+    ],
+    [
+     500,
+     293
+    ],
+    [
+     480,
+     320
+    ],
+    [
+     500,
+     319
+    ]
+   ],
+   "test": [
+    [
+     500,
+     375
+    ],
+    [
+     500,
+     375
+    ],
+    [
+     500,
+     395
+    ],
+    [
+     500,
+     333
+    ],
+    [
+     278,
+     408
+    ]
+   ]
+  },
+  "license": "The use of this dataset is restricted to non-commercial research and educational purposes.",
+  "compressed_size_bytes": 489289072
+ },
+ "fmow": {
+  "version": "1.1",
+  "dir": "fmow_v1.1",
+  "splits": {
+   "train": 0,
+   "id_val": 1,
+   "id_test": 2,
+   "val": 3,
+   "test": 4
+  },
+  "split_names": {
+   "train": "Train",
+   "id_val": "ID Val",
+   "id_test": "ID Test",
+   "val": "OOD Val",
+   "test": "OOD Test"
+  },
+  "split_sizes": {
+   "train": 76863,
+   "id_val": 11483,
+   "id_test": 11327,
+   "val": 19915,
+   "test": 22108
+  },
+  "n_total": 470086,
+  "n_classes": 62,
+  "has_id_test": true,
+  "split_scheme": "time_after_2016",
+  "year_index_range_by_split": {
+   "train": [
+    0,
+    10
+   ],
+   "id_val": [
+    0,
+    10
+   ],
+   "id_test": [
+    0,
+    10
+   ],
+   "val": [
+    11,
+    13
+   ],
+   "test": [
+    14,
+    15
+   ]
+  },
+  "year_index_to_year": "year idx i -> 2002+i (loader _metadata_map)",
+  "regions": [
+   "Asia",
+   "Europe",
+   "Africa",
+   "Americas",
+   "Oceania",
+   "Other"
+  ],
+  "regions_by_split": {
+   "train": {
+    "Asia": 17809,
+    "Europe": 34816,
+    "Africa": 1582,
+    "Americas": 20973,
+    "Oceania": 1641,
+    "Other": 42
+   },
+   "id_val": {
+    "Asia": 2693,
+    "Europe": 5268,
+    "Africa": 190,
+    "Americas": 3076,
+    "Oceania": 251,
+    "Other": 5
+   },
+   "id_test": {
+    "Asia": 2615,
+    "Europe": 5150,
+    "Africa": 209,
+    "Americas": 3130,
+    "Oceania": 218,
+    "Other": 5
+   },
+   "val": {
+    "Asia": 4121,
+    "Europe": 7732,
+    "Africa": 803,
+    "Americas": 6562,
+    "Oceania": 693,
+    "Other": 4
+   },
+   "test": {
+    "Asia": 4963,
+    "Europe": 5858,
+    "Africa": 2593,
+    "Americas": 8024,
+    "Oceania": 666,
+    "Other": 4
+   }
+  },
+  "regions_ood_test": {
+   "Asia": 4963,
+   "Europe": 5858,
+   "Africa": 2593,
+   "Americas": 8024,
+   "Oceania": 666,
+   "Other": 4
+  },
+  "regions_id_test": {
+   "Asia": 2615,
+   "Europe": 5150,
+   "Africa": 209,
+   "Americas": 3130,
+   "Oceania": 218,
+   "Other": 5
+  },
+  "worst_region_official_ignores": [
+   "Other"
+  ],
+  "eval_groupers": {
+   "year": [
+    "year"
+   ],
+   "region": [
+    "region"
+   ]
+  },
+  "original_resolution_declared": [
+   224,
+   224
+  ],
+  "image_size_samples": {
+   "train": [
+    [
+     224,
+     224
+    ],
+    [
+     224,
+     224
+    ],
+    [
+     224,
+     224
+    ],
+    [
+     224,
+     224
+    ],
+    [
+     224,
+     224
+    ]
+   ],
+   "id_val": [
+    [
+     224,
+     224
+    ],
+    [
+     224,
+     224
+    ],
+    [
+     224,
+     224
+    ],
+    [
+     224,
+     224
+    ],
+    [
+     224,
+     224
+    ]
+   ],
+   "id_test": [
+    [
+     224,
+     224
+    ],
+    [
+     224,
+     224
+    ],
+    [
+     224,
+     224
+    ],
+    [
+     224,
+     224
+    ],
+    [
+     224,
+     224
+    ]
+   ],
+   "val": [
+    [
+     224,
+     224
+    ],
+    [
+     224,
+     224
+    ],
+    [
+     224,
+     224
+    ],
+    [
+     224,
+     224
+    ],
+    [
+     224,
+     224
+    ]
+   ],
+   "test": [
+    [
+     224,
+     224
+    ],
+    [
+     224,
+     224
+    ],
+    [
+     224,
+     224
+    ],
+    [
+     224,
+     224
+    ],
+    [
+     224,
+     224
+    ]
+   ]
+  },
+  "license": "Distributed under the FMoW Challenge Public License. https://github.com/fMoW/dataset/blob/master/LICENSE",
+  "compressed_size_bytes": 53893501163,
+  "loader_patch_needed": "pd.to_datetime fallback format='ISO8601' (pandas>=3 strict parsing vs WILDS 2.0.1 fmow_dataset.py L102/L105/L162)"
+ },
+ "camelyon17": {
+  "metadata_only": true,
+  "downloaded": false,
+  "local_copy_present": false,
+  "versions": {
+   "1.0": {
+    "url": "https://huggingface.co/datasets/pangwei/wilds-camelyon17/resolve/2ed40cf44d4e63de0e89f756e5ef95108127c1df/camelyon17_v1.0.tar.gz",
+    "compressed_size": 10658894493,
+    "http": 200,
+    "content_length": "10658894493"
+   }
+  },
+  "splits": {
+   "train": 0,
+   "id_val": 1,
+   "test": 2,
+   "val": 3
+  },
+  "split_names": {
+   "train": "Train",
+   "id_val": "Validation (ID)",
+   "test": "Test",
+   "val": "Validation (OOD)"
+  },
+  "n_classes": 2,
+  "original_resolution": [
+   96,
+   96
+  ],
+  "license": "This dataset is in the public domain and is distributed under CC0. https://creativecommons.org/publicdomain/zero/1.0/",
+  "eval_grouper_fields": [
+   "slide"
+  ]
+ },
+ "imagenet": {
+  "local_scan": "find /data /storage -maxdepth 7 (-iname '*imagenet*' -o -iname '*ilsvrc*'); read-only",
+  "local_matches": {
+   "/data/malnick/gsplat_2d/MeanFlow/preprocess_imagenet": {
+    "du": "20K",
+    "readable": true
+   },
+   "/data/malnick/gsplat_2d/cfgs/test_imagenet.yaml": {
+    "du": "4.0K",
+    "readable": true
+   },
+   "/data/malnick/gsplat_2d/figures_scripts/generate_imagenet_samples.py": {
+    "du": "8.0K",
+    "readable": true
+   },
+   "/storage/rajaee/datasets/imagenet100": {
+    "du": "15G",
+    "readable": true
+   },
+   "/storage/rajaee/datasets/imagenette": {
+    "du": "1.5G",
+    "readable": true
+   },
+   "/storage/rajaee/datasets/imagenette.tgz": {
+    "du": "1.5G",
+    "readable": true
+   }
+  },
+  "full_imagenet1k_or_shifts_local": true,
+  "hf_dataset_ids": {
+   "ILSVRC/imagenet-1k": {
+    "ok": true,
+    "gated": "auto",
+    "sha": "49e2ee26f3810fb5a7536bbf732a7b07389a47b5",
+    "license": [
+     "other"
+    ]
+   },
+   "imagenet-1k": {
+    "ok": true,
+    "gated": "auto",
+    "sha": "49e2ee26f3810fb5a7536bbf732a7b07389a47b5",
+    "license": [
+     "other"
+    ]
+   },
+   "vaishaal/ImageNetV2": {
+    "ok": true,
+    "gated": false,
+    "sha": "d626240be2538720e83103a0e1178d24aca8b12c",
+    "license": "mit"
+   },
+   "axiong/imagenet-r": {
+    "ok": true,
+    "gated": false,
+    "sha": "762a23f169e080bef0be7c9d96bf73a126cbb660",
+    "license": "mit"
+   },
+   "songweig/imagenet_sketch": {
+    "ok": true,
+    "gated": false,
+    "sha": "0d8b8b5380efe50baae075842505918ad43c88fe",
+    "license": [
+     "unknown"
+    ]
+   },
+   "clip-benchmark/wds_imagenetv2": {
+    "ok": true,
+    "gated": false,
+    "sha": "98e9ba6774264333352659a9eb8dc47e3c7164b1",
+    "license": null
+   },
+   "clip-benchmark/wds_imagenet-r": {
+    "ok": true,
+    "gated": false,
+    "sha": "610f29c229d98ccba7e12ef270643cd533205abb",
+    "license": null
+   },
+   "clip-benchmark/wds_imagenet_sketch": {
+    "ok": true,
+    "gated": false,
+    "sha": "751cf0a06276ed52b015c5dfef068f161bd0dfb7",
+    "license": null
+   },
+   "clip-benchmark/wds_imagenet-a": {
+    "ok": true,
+    "gated": false,
+    "sha": "614c3a59c7316cc142da055c7d720b3e40a959cf",
+    "license": null
+   },
+   "barkermrl/imagenet-a": {
+    "ok": true,
+    "gated": false,
+    "sha": "1d04812197b88e02740e919e975bf113d6af0831",
+    "license": "mit"
+   }
+  },
+  "note": "ILSVRC/imagenet-1k is gated (auto) -> needs HF token + accepted terms; HF_TOKEN unset"
+ }
+}

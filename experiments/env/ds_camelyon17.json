@@ -1,0 +1,32 @@
+{
+ "versions": {
+  "1.0": {
+   "url": "https://huggingface.co/datasets/pangwei/wilds-camelyon17/resolve/2ed40cf44d4e63de0e89f756e5ef95108127c1df/camelyon17_v1.0.tar.gz",
+   "compressed_size": 10658894493,
+   "http": 200,
+   "content_length": "10658894493"
+  }
+ },
+ "split_dict_in_class": {
+  "train": 0,
+  "id_val": 1,
+  "test": 2,
+  "val": 3
+ },
+ "split_names_in_class": {
+  "train": "Train",
+  "id_val": "Validation (ID)",
+  "test": "Test",
+  "val": "Validation (OOD)"
+ },
+ "n_classes_from_source": 2,
+ "original_resolution_from_source": [
+  96,
+  96
+ ],
+ "license_from_loader_docstring": "This dataset is in the public domain and is distributed under CC0. https://creativecommons.org/publicdomain/zero/1.0/",
+ "eval_grouper_fields": [
+  "slide"
+ ],
+ "local_copy_present": false
+}
