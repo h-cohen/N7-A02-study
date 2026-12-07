@@ -28,13 +28,14 @@ from psv.evaluate import (
     load_split_data,
 )
 from psv.metrics import flip_rate
-from psv.perturb import Perturber
+from psv.perturb import CALIBRATION_MASTER_SEED, Perturber
 
 #: Pre-registered flip-rate targets (SPEC §6.4).
 TARGET_FLIP_RATES: tuple[float, ...] = (0.005, 0.01, 0.02, 0.05, 0.10)
 
-#: Reserved master seed for calibration probe candidates.
-CALIBRATION_MASTER_SEED = 10**6
+
+class CalibrationError(RuntimeError):
+    """The bisection could not reach the target flip rate within ``rel_tol``."""
 
 
 @dataclass(frozen=True)
@@ -117,6 +118,16 @@ def _median_flip(
     return float(np.median(flips)), tuple(flips)
 
 
+def _within_tolerance(
+    rel_error: float, rel_tol: float, *, allow_miss: bool, message: str
+) -> bool:
+    """Return tolerance status; raise unless the caller opted into a miss."""
+    within = bool(rel_error <= rel_tol)
+    if not within and not allow_miss:
+        raise CalibrationError(message)
+    return within
+
+
 def calibrate_sigma(
     backbone: Backbone,
     W: np.ndarray | torch.Tensor,
@@ -135,14 +146,19 @@ def calibrate_sigma(
     stop_rel: float = 0.05,
     max_sigma: float = 1.0,
     max_iter: int = 40,
+    allow_miss: bool = False,
     verbose: bool = False,
 ) -> CalibrationResult:
     """Bisect ``sigma`` to the target median ``sel`` flip rate.
 
     Returns ``sigma``, ``tau = sigma * ||W||_F`` and the achieved median flip
-    rate.  ``within_tolerance`` reports whether ``|achieved - target| / target
-    <= rel_tol``.  The search stops early once the relative error is below
+    rate.  The search stops early once the relative error is below
     ``stop_rel`` to avoid spending forwards on sub-resolution differences.
+
+    If the final ``|achieved - target| / target`` exceeds ``rel_tol`` the call
+    raises :class:`CalibrationError` so a non-conforming radius cannot flow on
+    unnoticed.  Pass ``allow_miss=True`` to instead return the best sigma found
+    with ``within_tolerance=False`` (the caller must check it).
     """
     if target not in TARGET_FLIP_RATES:
         raise ValueError(
@@ -241,6 +257,17 @@ def calibrate_sigma(
     _restore_verify(perturber)
     tau = float(best_sigma) * float(np.linalg.norm(W32.astype(np.float64)))
     rel_error = abs(best_flip - target) / target
+    within = _within_tolerance(
+        rel_error,
+        rel_tol,
+        allow_miss=allow_miss,
+        message=(
+            f"calibration missed target flip {target} for "
+            f"{backbone.name}/{dataset}/{geometry}: achieved median flip "
+            f"{best_flip:.5f} (relative error {rel_error:.3f} > {rel_tol}); "
+            "pass allow_miss=True to keep the best sigma"
+        ),
+    )
     return CalibrationResult(
         model=backbone.name,
         dataset=dataset,
@@ -254,12 +281,13 @@ def calibrate_sigma(
         achieved_median_flip=float(best_flip),
         n_iter=len(history),
         history=tuple(history),
-        within_tolerance=bool(rel_error <= rel_tol),
+        within_tolerance=within,
     )
 
 
 __all__ = [
     "CALIBRATION_MASTER_SEED",
+    "CalibrationError",
     "CalibrationResult",
     "TARGET_FLIP_RATES",
     "calibrate_sigma",

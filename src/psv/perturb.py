@@ -14,7 +14,9 @@ Geometries (all scalar per tensor, broadcast over the tensor):
 * ``Gmn``    simplified Modular-Norm: within a block, linear weights scale so
              E||S*eps||_op ~ ||theta0_t||_op (top singular value, 20-step power
              iteration; the Gaussian reference operator norm is itself
-             estimated with 20 steps); embedding tensors use the max-row L2
+             estimated with 20 steps from a **fixed** reference seed, so ``S``
+             is a function of theta0 alone — SPEC §6.3 — and identical for every
+             population ``master_seed``); embedding tensors use the max-row L2
              norm over the flattened ``(out, in*kh*kw)`` matrix (so 4-D conv
              patch embeddings take the embedding rule, not the 1-D rule); 1-D
              parameters use the L-infinity norm.  Each block (and the
@@ -42,6 +44,16 @@ from psv.backbone import block_id, final_norm, patch_embedding
 GEOMETRIES = ("Giso", "Grel", "Gmn", "Glast", "Gfirst")
 POWER_ITER_STEPS = 20
 _NOISE_DOMAIN = "psv-noise-v1"
+
+#: Fixed seed for the Gmn Gaussian reference noise.  ``S`` must depend on
+#: theta0 alone (SPEC §6.3), so the reference operator norm is estimated from
+#: this constant and never from the run's ``master_seed``.
+GMN_REFERENCE_SEED = 20_260_101
+
+#: Reserved master seed for calibration probe candidates (SPEC §6.4).  It
+#: lives next to :func:`noise_seed` because it constrains the candidate seed
+#: space; ``psv.evaluate`` rejects it for population runs.
+CALIBRATION_MASTER_SEED = 10**6
 
 
 def noise_seed(master_seed: int, index: int, tensor_name: str) -> int:
@@ -114,16 +126,15 @@ def _group(name: str) -> str:
     return f"other:{name.split('.')[0]}"
 
 
-def _gnm_scales(
-    master: Mapping[str, torch.Tensor], master_seed: int
-) -> dict[str, float]:
+def _gnm_scales(master: Mapping[str, torch.Tensor]) -> dict[str, float]:
+    """Gmn scales; the reference noise uses the fixed GMN_REFERENCE_SEED."""
     scales: dict[str, float] = {}
     for name, tensor in master.items():
         if tensor.ndim < 2:  # 1-D: L-infinity, E||N(0,I_n)||_inf ~ sqrt(2 ln n)
             expected_inf = math.sqrt(2.0 * math.log(max(tensor.numel(), 2)))
             scale = _linf(tensor) / expected_inf
         else:
-            ref = make_noise(master_seed, -1, name, tensor.shape, device="cpu")
+            ref = make_noise(GMN_REFERENCE_SEED, -1, name, tensor.shape, device="cpu")
             if patch_embedding(name):
                 # Embedding rule: max-row L2 over the flattened (out, -1)
                 # matrix, so 4-D Conv2d patch embeddings are handled too.
@@ -162,7 +173,12 @@ def geometry_scales(
     *,
     master_seed: int = 0,
 ) -> dict[str, float]:
-    """Per-tensor scalar scaling ``S`` for one geometry (zeros outside scope)."""
+    """Per-tensor scalar scaling ``S`` for one geometry (zeros outside scope).
+
+    ``master_seed`` is accepted for API symmetry with :class:`Perturber` but is
+    ignored by ``Gmn``: its scale must depend on theta0 alone (SPEC §6.3) and
+    is therefore identical across population seeds.
+    """
     if geometry not in GEOMETRIES:
         raise ValueError(f"unknown geometry {geometry!r}; expected {GEOMETRIES}")
     if geometry == "Giso":
@@ -170,7 +186,7 @@ def geometry_scales(
     if geometry == "Grel":
         return _grel_scales(master)
     if geometry == "Gmn":
-        return _gnm_scales(master, master_seed)
+        return _gnm_scales(master)
 
     base = _grel_scales(master)
     blocks = {b for b in (block_id(n) for n in master) if b is not None}
@@ -257,7 +273,9 @@ class Perturber:
 
 
 __all__ = [
+    "CALIBRATION_MASTER_SEED",
     "GEOMETRIES",
+    "GMN_REFERENCE_SEED",
     "Perturber",
     "geometry_scales",
     "make_noise",

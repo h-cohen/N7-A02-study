@@ -8,14 +8,18 @@ which is resolvable on 50 examples (flip-rate granularity 0.02).
 
 from __future__ import annotations
 
+import types
+
 import numpy as np
 import pytest
 import torch
 
+from psv import calibrate as calibrate_mod
 from psv.backbone import load_backbone
 from psv.calibrate import (
     CALIBRATION_MASTER_SEED,
     TARGET_FLIP_RATES,
+    CalibrationError,
     calibrate_sigma,
 )
 
@@ -40,6 +44,51 @@ def _head(backbone, seed: int = 0) -> tuple[np.ndarray, np.ndarray]:
 def test_targets_are_the_registered_set() -> None:
     assert TARGET_FLIP_RATES == (0.005, 0.01, 0.02, 0.05, 0.10)
     assert CALIBRATION_MASTER_SEED == 10**6
+
+
+class _ToyBackbone:
+    """CPU-only stand-in with a real (tiny) fp32 module + master copy."""
+
+    name = "toy"
+
+    def __init__(self, hidden_size: int = 4) -> None:
+        self.hidden_size = hidden_size
+        self.model = torch.nn.Linear(hidden_size, 2)
+        self.master = {
+            name: param.detach().clone()
+            for name, param in self.model.named_parameters()
+        }
+
+
+def test_miss_raises_unless_allow_miss(monkeypatch) -> None:
+    """A bisection miss must not silently return a non-conforming radius."""
+    backbone = _ToyBackbone()
+    W, c = _head(backbone)
+    data = types.SimpleNamespace(images=None, rows=np.arange(4), n=4)
+    monkeypatch.setattr(calibrate_mod, "load_split_data", lambda *a, **k: data)
+    monkeypatch.setattr(
+        calibrate_mod,
+        "compute_logits",
+        lambda *a, **k: np.zeros((4, 2), dtype=np.float32),
+    )
+    # An unattainable median flip rate well outside +-20% of the target.
+    monkeypatch.setattr(calibrate_mod, "_median_flip", lambda *a, **k: (0.5, (0.5,)))
+    kwargs = dict(
+        sel_split="sel_50",
+        n_probe=2,
+        batch_size=4,
+        max_iter=3,
+        sleep_s=0.0,
+    )
+    with pytest.raises(CalibrationError, match="missed target"):
+        calibrate_sigma(backbone, W, c, "waterbirds", "Giso", 0.10, **kwargs)
+
+    result = calibrate_sigma(
+        backbone, W, c, "waterbirds", "Giso", 0.10, allow_miss=True, **kwargs
+    )
+    assert result.within_tolerance is False
+    assert result.achieved_median_flip == 0.5
+    assert result.sigma > 0.0
 
 
 @GPU_ONLY

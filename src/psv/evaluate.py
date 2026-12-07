@@ -67,7 +67,7 @@ from psv.metrics import (
     fmow_ignore_group_ids,
     worst_group_accuracy,
 )
-from psv.perturb import Perturber, make_noise
+from psv.perturb import CALIBRATION_MASTER_SEED, Perturber, make_noise
 
 RUN_ROOT = Path("/data/hadar/radnopt-ssl/runs")
 DEFAULT_SHARD_SIZE = 64
@@ -106,9 +106,49 @@ TEST_SPLITS: dict[str, tuple[str, ...]] = {
 
 _ALL_TEST_NAMES = frozenset({"test", "id_test"})
 
+#: Largest magnitude representable as a finite fp16 value.
+_FP16_MAX = 65504.0
+
 
 #: Name of the task metric stored in the pass-1 reward columns.
 REWARD_METRIC = "worst_group_accuracy"
+
+
+def _shard_payload_valid(
+    payload: Mapping[str, np.ndarray],
+    *,
+    candidates: Sequence[tuple[int, int]],
+    config_hash: str,
+    n_sel: int,
+    n_classes: int,
+) -> bool:
+    """Validate one pass-1 shard: config key, candidates, shapes, finiteness."""
+    required = {"indices", "signs", "sel_logits", "rewards", "config_hash"}
+    if not required <= set(payload):
+        return False
+    if str(payload["config_hash"].item()) != config_hash:
+        return False
+    expected_index = np.array([i for i, _ in candidates], dtype=np.int64)
+    expected_sign = np.array([s for _, s in candidates], dtype=np.int64)
+    if not np.array_equal(payload["indices"], expected_index):
+        return False
+    if not np.array_equal(payload["signs"], expected_sign):
+        return False
+    logits = payload["sel_logits"]
+    rewards = payload["rewards"]
+    if logits.dtype != np.float16:
+        return False
+    if logits.shape != (len(candidates), n_sel, n_classes):
+        return False
+    if rewards.shape != (len(candidates), len(REWARD_COLUMNS)):
+        return False
+    # Stored fp16 logits must be finite (an overflowed fp32 logit is inf here);
+    # rewards are the scoring signal and must be finite too.
+    if not np.isfinite(logits).all():
+        return False
+    if not np.isfinite(rewards).all():
+        return False
+    return True
 
 
 def reward_ignore_group_ids(
@@ -138,6 +178,52 @@ def reward_config(dataset: str, group_names: Sequence[object]) -> dict[str, obje
         "reward_metric": REWARD_METRIC,
         "reward_ignore_groups": list(reward_ignore_group_ids(dataset, group_names)),
     }
+
+
+def split_hashes(
+    split_set: SplitSet, sel_split: str, val_split: str
+) -> dict[str, str]:
+    """Content hashes of the pass-1 splits, keyed by their role in the run.
+
+    Storing ``SplitSet.sha256`` (not just split names) in the config hash makes
+    same-size split edits produce a different run directory instead of silently
+    reusing existing pass-1 shards.
+    """
+    return {
+        "sel": split_set.sha256(sel_split),
+        "val": split_set.sha256(val_split),
+    }
+
+
+def validate_population_master_seed(master_seed: int) -> int:
+    """Return a valid population ``master_seed``; reject the calibration seed.
+
+    The reserved calibration seed would make population candidate indices
+    ``0..n_probe-1`` bitwise-identical to the calibration probes (SPEC §6.4).
+    """
+    seed = int(master_seed)
+    if seed < 0:
+        raise ValueError("master_seed must be >= 0")
+    if seed == CALIBRATION_MASTER_SEED:
+        raise ValueError(
+            f"master_seed {seed} is reserved for calibration probes; "
+            "population runs need a different seed"
+        )
+    return seed
+
+
+def _logits_to_fp16(logits: np.ndarray, *, label: str = "logits") -> np.ndarray:
+    """Cast finite fp32 logits to fp16, refusing silent overflow to inf."""
+    array = np.asarray(logits)
+    if not np.isfinite(array).all():
+        raise ValueError(f"{label} contain non-finite values")
+    if (np.abs(array) > _FP16_MAX).any():
+        raise ValueError(
+            f"{label} exceed the fp16 range "
+            f"(max|z|={float(np.abs(array).max()):.6g} > {_FP16_MAX:g}); "
+            "refusing to store inf in a pass-1 shard"
+        )
+    return array.astype(np.float16)
 
 
 # ---------------------------------------------------------------------------
@@ -493,8 +579,7 @@ class TwoPassEvaluator:
             raise ValueError("batch_size and shard_size must be >= 1")
         if not np.isfinite(sigma) or sigma < 0:
             raise ValueError(f"sigma must be finite and >= 0, got {sigma!r}")
-        if int(master_seed) < 0:
-            raise ValueError("master_seed must be >= 0")
+        population_seed = validate_population_master_seed(master_seed)
         if sleep_s < 0:
             raise ValueError("sleep_s must be >= 0")
 
@@ -503,7 +588,7 @@ class TwoPassEvaluator:
         self.dataset = dataset
         self.geometry = geometry
         self.sigma = float(sigma)
-        self.master_seed = int(master_seed)
+        self.master_seed = population_seed
         self.sel_split = sel_split
         self.val_split = val_split
         self.bf16 = bool(bf16)
@@ -566,6 +651,7 @@ class TwoPassEvaluator:
             "head": dict(self.head_meta),
             "sel_split": sel_split,
             "val_split": val_split,
+            "split_sha256": split_hashes(self.split_set, sel_split, val_split),
             "bf16_autocast": self.bf16,
             "batch_size": self.batch_size,
             "shard_size": self.shard_size,
@@ -651,32 +737,18 @@ class TwoPassEvaluator:
     def _shard_valid(self, path: Path, candidates: Sequence[tuple[int, int]]) -> bool:
         if not path.exists():
             return False
-        expected_index = np.array([i for i, _ in candidates], dtype=np.int64)
-        expected_sign = np.array([s for _, s in candidates], dtype=np.int64)
         try:
             with np.load(path, allow_pickle=False) as data:
-                required = {"indices", "signs", "sel_logits", "rewards", "config_hash"}
-                if not required <= set(data.files):
-                    return False
-                if str(data["config_hash"].item()) != self.config_hash:
-                    return False
-                if not np.array_equal(data["indices"], expected_index):
-                    return False
-                if not np.array_equal(data["signs"], expected_sign):
-                    return False
-                logits = data["sel_logits"]
-                rewards = data["rewards"]
-                if logits.dtype != np.float16:
-                    return False
-                if logits.shape != (len(candidates), self.sel.n, self.W.shape[0]):
-                    return False
-                if rewards.shape != (len(candidates), len(REWARD_COLUMNS)):
-                    return False
-                if not np.isfinite(rewards).all():
-                    return False
+                payload = {name: data[name] for name in data.files}
+            return _shard_payload_valid(
+                payload,
+                candidates=candidates,
+                config_hash=self.config_hash,
+                n_sel=self.sel.n,
+                n_classes=self.W.shape[0],
+            )
         except (OSError, ValueError, KeyError):
             return False
-        return True
 
     def _compute_shard(
         self, shard: int, candidates: Sequence[tuple[int, int]]
@@ -695,7 +767,9 @@ class TwoPassEvaluator:
                 z_sel = self._logits(self.sel, self.bf16)
                 z_val = self._logits(self.val, self.bf16)
                 images += self.sel.n + self.val.n
-                logits16[j] = z_sel.astype(np.float16)
+                logits16[j] = _logits_to_fp16(
+                    z_sel, label=f"sel logits (candidate {index},{sign:+d})"
+                )
                 rewards[j, 0], rewards[j, 1] = _rewards(
                     z_sel, self.sel, ignore_groups=self.reward_ignore_groups
                 )

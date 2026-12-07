@@ -16,7 +16,9 @@ from torch import nn
 import psv
 from psv.backbone import block_id, final_norm
 from psv.perturb import (
+    CALIBRATION_MASTER_SEED,
     GEOMETRIES,
+    GMN_REFERENCE_SEED,
     Perturber,
     geometry_scales,
     make_noise,
@@ -209,7 +211,7 @@ def test_gmn_conv_patch_embedding_uses_max_row_rule(kernel: int) -> None:
     scales = geometry_scales(master, "Gmn", master_seed=0)
     # Single tensor -> it is the only group, so equal-mass rescaling is identity.
     rows = master[name].reshape(768, -1)
-    ref = make_noise(0, -1, name, master[name].shape).reshape(768, -1)
+    ref = make_noise(GMN_REFERENCE_SEED, -1, name, master[name].shape).reshape(768, -1)
     embedding_rule = float(rows.norm(dim=1).max() / ref.norm(dim=1).max())
     assert scales[name] == pytest.approx(embedding_rule, rel=1e-6)
 
@@ -219,6 +221,18 @@ def test_gmn_conv_patch_embedding_uses_max_row_rule(kernel: int) -> None:
         master[name].abs().max() / np.sqrt(2.0 * np.log(master[name].numel()))
     )
     assert abs(np.log(scales[name] / wrong_rule)) > 0.5, (scales[name], wrong_rule)
+
+
+def test_gmn_scales_depend_only_on_theta0() -> None:
+    """SPEC §6.3: Gmn's S must not depend on the run's master_seed."""
+    model, master = _tiny()
+    seeds = (0, CALIBRATION_MASTER_SEED, 987_654_321)
+    reference = geometry_scales(master, "Gmn", master_seed=seeds[0])
+    for seed in seeds[1:]:
+        scales = geometry_scales(master, "Gmn", master_seed=seed)
+        assert scales == reference, seed
+        perturber = Perturber(model, master, geometry="Gmn", master_seed=seed)
+        assert perturber.scales == reference, seed
 
 
 def test_working_param_dtype_checked() -> None:

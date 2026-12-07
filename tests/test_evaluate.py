@@ -14,12 +14,15 @@ import pytest
 import torch
 
 from psv.backbone import load_backbone
+from psv.calibrate import CALIBRATION_MASTER_SEED
 from psv.config import config_hash
-from psv.data import cache_rows, load_split_set, open_cache_memmap
+from psv.data import SplitSet, cache_rows, load_split_set, open_cache_memmap
 from psv.evaluate import (
     SplitData,
     TwoPassEvaluator,
+    _logits_to_fp16,
     _rewards,
+    _shard_payload_valid,
     apply_candidate,
     candidate_pairs,
     compute_logits,
@@ -27,6 +30,8 @@ from psv.evaluate import (
     reward_config,
     reward_ignore_group_ids,
     signed_noise,
+    split_hashes,
+    validate_population_master_seed,
 )
 from psv.metrics import flip_rate, worst_group_accuracy
 
@@ -56,6 +61,7 @@ def _evaluator(
     *,
     sigma: float = 1e-3,
     shard_size: int = 64,
+    master_seed: int = 0,
 ) -> TwoPassEvaluator:
     W, c = _head(backbone)
     return TwoPassEvaluator(
@@ -65,7 +71,7 @@ def _evaluator(
         "waterbirds",
         "Giso",
         sigma,
-        0,
+        master_seed,
         sel_split="sel_50",
         val_split="sel_200",
         batch_size=50,
@@ -194,9 +200,106 @@ def test_reward_ignore_groups_are_in_hashed_config() -> None:
         reward_config("cifar", ("a", "b"))
 
 
+# ---------------------------------------------------------------------------
+# pass-1 config identity: split content hashes and reserved seed (no GPU)
+# ---------------------------------------------------------------------------
+
+
+def _toy_split_set(sel_hash: str) -> SplitSet:
+    return SplitSet(
+        dataset="waterbirds",
+        seed=0,
+        version="toy",
+        selection={},
+        _splits={
+            "sel_50": np.arange(50, dtype=np.int64),
+            "sel_200": np.arange(200, dtype=np.int64),
+        },
+        _sha256={"sel_50": sel_hash, "sel_200": "b" * 64},
+    )
+
+
+def test_pass1_config_hash_includes_split_content() -> None:
+    base = {"experiment": "psv-two-pass-pass1", "sigma": 1e-3}
+    hashes = split_hashes(_toy_split_set("a" * 64), "sel_50", "sel_200")
+    assert hashes == {"sel": "a" * 64, "val": "b" * 64}
+    same = split_hashes(_toy_split_set("a" * 64), "sel_50", "sel_200")
+    changed = split_hashes(_toy_split_set("c" * 64), "sel_50", "sel_200")
+    assert config_hash({**base, "split_sha256": hashes}) == config_hash(
+        {**base, "split_sha256": same}
+    )
+    # Same split sizes, different content -> a different pass-1 run.
+    assert config_hash({**base, "split_sha256": hashes}) != config_hash(
+        {**base, "split_sha256": changed}
+    )
+    with pytest.raises(KeyError):
+        split_hashes(_toy_split_set("a" * 64), "nope", "sel_200")
+
+
+def test_population_seed_rejects_calibration_seed() -> None:
+    assert validate_population_master_seed(0) == 0
+    assert validate_population_master_seed(20260101) == 20260101
+    with pytest.raises(ValueError, match="reserved"):
+        validate_population_master_seed(CALIBRATION_MASTER_SEED)
+    with pytest.raises(ValueError):
+        validate_population_master_seed(-1)
+
+
+def _shard_payload(
+    candidates: list[tuple[int, int]], n_sel: int = 50, n_classes: int = 2
+) -> dict[str, np.ndarray]:
+    return {
+        "indices": np.array([i for i, _ in candidates], dtype=np.int64),
+        "signs": np.array([s for _, s in candidates], dtype=np.int64),
+        "sel_logits": np.zeros(
+            (len(candidates), n_sel, n_classes), dtype=np.float16
+        ),
+        "rewards": np.zeros((len(candidates), 4), dtype=np.float32),
+        "config_hash": np.array("0" * 64),
+    }
+
+
+def _valid(payload: dict[str, np.ndarray], candidates) -> bool:
+    return _shard_payload_valid(
+        payload,
+        candidates=candidates,
+        config_hash="0" * 64,
+        n_sel=50,
+        n_classes=2,
+    )
+
+
+def test_shard_validity_requires_finite_sel_logits() -> None:
+    candidates = candidate_pairs(1)
+    payload = _shard_payload(candidates)
+    assert _valid(payload, candidates)
+    bad_logits = payload["sel_logits"].copy()
+    bad_logits[0, 0, 0] = np.inf
+    payload["sel_logits"] = bad_logits
+    assert not _valid(payload, candidates)
+
+
+def test_fp16_cast_rejects_overflow() -> None:
+    z = np.zeros((2, 2), dtype=np.float32)
+    z[0, 1] = 70_000.0
+    with pytest.raises(ValueError, match="fp16"):
+        _logits_to_fp16(z)
+    # The largest finite fp16 value itself is allowed.
+    edge = _logits_to_fp16(np.array([[65504.0]], dtype=np.float32))
+    assert edge.dtype == np.float16 and np.isfinite(edge).all()
+    with pytest.raises(ValueError, match="non-finite"):
+        _logits_to_fp16(np.array([np.nan], dtype=np.float32))
+
+
 @GPU_ONLY
 def test_sigma_zero_matches_cached_features(backbone, tmp_path) -> None:
+    with pytest.raises(ValueError, match="reserved"):
+        _evaluator(backbone, tmp_path, master_seed=CALIBRATION_MASTER_SEED)
     evaluator = _evaluator(backbone, tmp_path, sigma=0.0)
+    assert set(evaluator.config["split_sha256"]) == {"sel", "val"}
+    assert evaluator.config["split_sha256"]["sel"] == evaluator.split_set.sha256(
+        "sel_50"
+    )
     assert evaluator.reward_ignore_groups == ()
     assert evaluator.config["reward_ignore_groups"] == []
     assert evaluator.config["reward_metric"] == "worst_group_accuracy"
