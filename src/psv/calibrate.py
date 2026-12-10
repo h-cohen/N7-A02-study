@@ -232,7 +232,7 @@ def calibrate_sigma(
         if achieved >= target:
             break
         if hi >= max_sigma:
-            raise RuntimeError(
+            raise CalibrationError(
                 f"target median flip {target} not reached by sigma={max_sigma:g} "
                 f"(best={achieved:.5f}, geometry={geometry})"
             )

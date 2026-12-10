@@ -126,6 +126,53 @@ def test_precision_fallback_uses_fixed_sigma(
     assert backbone.perturber.restored == 1
 
 
+def test_unreachable_target_raises_calibration_error_and_falls_back(
+    precision_mod, fake_group_env, monkeypatch
+):
+    """A probe that never flips must raise CalibrationError, not RuntimeError."""
+    from psv import calibrate as calibrate_mod
+
+    data = types.SimpleNamespace(images=None, rows=np.arange(4), n=4)
+    monkeypatch.setattr(calibrate_mod, "load_split_data", lambda *a, **k: data)
+    monkeypatch.setattr(calibrate_mod, "Perturber", lambda *a, **k: object())
+    monkeypatch.setattr(calibrate_mod, "apply_candidate", lambda *a, **k: None)
+    monkeypatch.setattr(calibrate_mod, "_restore_verify", lambda *a, **k: None)
+    monkeypatch.setattr(
+        calibrate_mod,
+        "compute_logits",
+        lambda *a, **k: np.zeros((4, 2), dtype=np.float32),
+    )
+
+    class _CalibBackbone(_FakeBackbone):
+        hidden_size = 4
+        model = object()
+        master: dict = {}
+
+    backbone = _CalibBackbone()
+    W = np.zeros((2, 4), dtype=np.float32)
+    c = np.zeros(2, dtype=np.float32)
+
+    with pytest.raises(CalibrationError, match="target median flip 0.005 not reached"):
+        calibrate_mod.calibrate_sigma(
+            backbone,
+            W,
+            c,
+            "waterbirds",
+            "Giso",
+            0.005,
+            n_probe=1,
+            max_sigma=2e-4,
+        )
+
+    summary = precision_mod.evaluate_group(
+        backbone, W, c, "waterbirds", "Giso", _args(precision_mod)
+    )
+    assert summary["calibration_failed"] is True
+    assert summary["sigma_source"] == "fixed_fallback"
+    assert summary["sigma"] == pytest.approx(4e-4)
+    assert summary["calibration"]["error"].startswith("CalibrationError:")
+
+
 def test_precision_fallback_sigma_is_cli_configurable(
     precision_mod, fake_group_env, monkeypatch
 ):
