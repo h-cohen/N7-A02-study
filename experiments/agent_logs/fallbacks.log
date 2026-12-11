@@ -1,0 +1,5 @@
+# Record model fallbacks: timestamp | role | original | replacement | reason
+2026-12-03T18:03 | role=implementation/review/ops | original=OpenCode agents (per CLAUDE.md) | replacement=Claude Code Agent subagents (sonnet/haiku/opus) | reason=opencode not installed
+2026-12-03T18:08 | CORRECTION: earlier entry (Claude Agent subagents) is withdrawn; opencode IS installed at ~/.opencode/bin (not on default PATH). Claude worker a834c… stopped by PI at user request. All subagents = opencode.
+2026-12-03T18:10 | role=implementation | original=opencode/gpt-5.3-codex | replacement=opencode-go/glm-5.4 | reason=opencode/ provider has no credits (Insufficient balance)
+2026-12-03T18:13 | routing table replaced by user-specified table. NOTE: running task p0_env_verify was launched with opencode-go/glm-5.4 (pre-table); left to finish, not restarted. opencode-go/hy4-flash-free not in catalog -> parsing uses mimo-v2.6-flash.

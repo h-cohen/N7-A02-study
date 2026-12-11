@@ -20,3 +20,15 @@ Evidence: experiments/env/{ENV,CHECKPOINTS,DATASETS}.md (worker opencode-go/glm-
 - WP2 (metrics/stats/config/linmodel/diagnostics): 52/53 tests pass. One real bug found and fixed (exact_logit_changes axis). Prop.1 sim/pred 0.981 (m=100), 1.005 (m=1000): PASS. m_eff^c/analytic at N=1000: 0.915 (m=100), 0.496 (m=1000): the strict §9.7 check fails; diagnosis = finite-N bias m/(1+m/N). Resolved by SPEC Amendment A1 (dated 2026-12-05, before freeze). Raw numbers were seen before the amendment was written.
 - FMoW loader needs ISO8601 timestamp fallback (wrapped in data.py; split sizes unchanged).
 - WP3a (backbone/probe/perturb): code + tests written; extraction of DINOv2-B features partial (Waterbirds train/val only) — worker session ended early; re-launched.
+
+## 2026-12-11 — Phase 0 status snapshot (G0 NOT yet decided; no Phase 1 experiment has run)
+Commit 324785f. Tests: 161 pass (GPU tests included; `scripts/run.sh -m pytest`). Reviews: two rounds (r1, r2) in experiments/reviews/; r2 item #2 (selection-rule ranking) implemented in WP5a `select.py`; r2 #7/#8 accepted as limitations.
+- **LP sanity (G0 criterion):** ours vs sklearn within 0.05 pt on val and test in all four cells (experiments/reports/p0_lp.md; DINOv2-B Waterbirds test 94.94 / worst-group 84.11; FMoW id_test 45.65). Published LP reference numbers: [NEEDS INPUT] (none verified).
+- **Precision gate (bf16 vs fp32 Δz, 64 candidates):**
+  - DINOv2-B Waterbirds: Giso cos 0.9926 (pass), Grel cos 0.9948 (pass), calibrated at 0.5% flip (from gate log; JSON artifact /data/hadar/radnopt-ssl/p0/, not in repo).
+  - DINOv2-B FMoW Giso: cos 0.334 (FAIL) → all FMoW PSV forwards fp32.
+  - MAE-B Waterbirds (experiments/reports/p0_precision_mae.md): 0.5% flip radius **unreachable** (probe predicts ~one class; flip 0 up to σ=1). Fixed-σ fallback (DINOv2-B values, NOT calibrated): Giso σ=4e-4 cos 0.863 (FAIL), Grel σ=0.0224 cos 0.998 (pass). Deviation from §9.3 recorded here. MAE-B FMoW precision not yet run (FMoW is fp32 anyway).
+  - Consequence: fp32 for FMoW and MAE-B Giso; bf16 only where passed (DINOv2-B Waterbirds). 
+- **Throughput / cost** (measured under contention from another user; experiments/reports/p0_throughput.md, p0_cost.md, commit a99ddcc, cost cfg c37b846d0a55): Phase 1 (B3+calibration, 4 cells × 3 seeds) ≈ 44 (bf16) – 89 (fp32) GPU-h; Phase 2 at full inventory ≈ 387–739 GPU-h at R=1, i.e. needs the staged plan of DECISIONS.md/Amendment A2; several single runs (FMoW full-weight, N=1024) exceed 12 GPU-h in fp32.
+- **Anomalies:** (1) §9.7 m_eff^c unit test infeasible as written → Amendment A1. (2) MAE-B × Waterbirds probe degenerate (val 77.8%, worst-group 0%, L2 at grid edge) → likely uninformative cell; open scientific issue. (3) First MAE-B gate run errored (fallback caught wrong exception type, bug in brief); that errored report was discarded (not evidence). (4) All 8 GPUs shared with another user; throughput numbers are contended.
+- **Gate decision:** pending PI/user review — remaining items: write final G0 decision with staged-compute plan; no experiment launched yet.
